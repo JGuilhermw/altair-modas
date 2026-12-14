@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altair Modas — a moda com personalidade</title>
+<meta name="claude:search" content="Site de uma pequena loja de roupas para a família, com departamentos feminino, masculino, infanto-juvenil e infantil. A pessoa escolhe um departamento numa arara de cabides desenhada, vê como comprar pelo WhatsApp e encontra o contato da loja. Visual de boutique em branco, preto e dourado, com tipografia Bodoni e letra cursiva no logotipo. Também: vitrine, landing page de loja, catálogo de moda.">
+<meta name="description" content="Altair Modas: roupas femininas, masculinas, infanto-juvenis e infantis. Loja física, entregas e pedidos pelo WhatsApp e Instagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,700&family=Karla:wght@400;500;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens ---------- */
+:root{color-scheme:light dark;
+--preto:#000000;      /* o fundo do logo */
+--ouro:#A87A22;       /* o dourado do "Modas", escurecido p/ contraste em branco */
+--ouro-claro:#E2C27A; /* dourado sobre preto */
+--vinho:#8E1B2A;      /* vestido vermelho / época de festas */
+--marinho:#26324A;    /* macacão marinho */
+--celeste:#B9CFE6;    /* vestido azul-claro */
+--rosa:#E7B9C8;       /* blusa rosa */
+--ripa:#C9A27A;       /* o ripado de madeira do provador */
+--papel:light-dark(#FFFFFF,#15120F);
+--linha:light-dark(#E6E1D8,#3A342C);
+--texto:light-dark(#1F1B16,#F2EDE4);
+--suave:light-dark(#5E564C,#BDB4A6);
+--tinta:light-dark(#000,#F2EDE4);
+--serif:"Bodoni Moda", "Didot", Georgia, serif;
+--sans:"Karla", system-ui, sans-serif;
+--script:"Pinyon Script", cursive;
+/* escala ~1.25 */
+--t-0:1rem; --t-1:1.25rem; --t-2:1.563rem; --t-3:1.953rem; --t-4:2.441rem; --t-5:3.815rem;
+--sai: cubic-bezier(.23,1,.32,1);   /* ease-out forte p/ entradas */
+--mola: cubic-bezier(.34,1.56,.64,1);
+--rapido: 160ms; --medio: 260ms;
+--largura: 72rem;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{overflow-x:clip;font-family:var(--sans);font-size:var(--t-0);line-height:1.55;color:var(--texto);background:var(--papel);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ouro);outline-offset:3px;border-radius:2px}
+.miolo{width:min(100% - 2.5rem, var(--largura));margin-inline:auto}
+/* ---------- Botões ---------- */
+.btn{display:inline-flex;align-items:center;gap:.6rem;font:500 1rem/1 var(--sans);text-decoration:none;
+padding:.95rem 1.35rem;border-radius:999px;border:1px solid var(--preto);
+transition:transform var(--rapido) var(--sai), background-color var(--medio) var(--sai), color var(--medio) var(--sai)}
+.btn:active{transform:scale(.97)}
+.btn--cheio{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.btn--cheio:hover{background:var(--vinho);border-color:var(--vinho);color:#fff}
+.btn--vazio{background:transparent;color:var(--tinta);border-color:var(--tinta)}
+.btn--vazio:hover{background:var(--tinta);color:var(--papel)}
+.btn svg{width:1.1rem;height:1.1rem}
+/* ---------- Topo ---------- */
+.topo{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--papel) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+.topo .miolo{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:4.25rem}
+.marca{display:flex;align-items:baseline;gap:.35rem;text-decoration:none}
+.marca__altair{font:400 2.1rem/1 var(--script);color:var(--tinta)}
+.marca__modas{font:700 .95rem/1 var(--serif);color:var(--ouro);letter-spacing:.02em}
+.nav{display:flex;gap:1.75rem}
+.nav a{text-decoration:none;color:var(--suave);font-weight:500;position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--tinta);transform:scaleX(0);transform-origin:left;transition:transform var(--medio) var(--sai)}
+.nav a:hover{color:var(--tinta)}
+.nav a:hover::after{transform:scaleX(1)}
+.topo .btn{padding:.7rem 1.05rem;font-size:.95rem}
+/* ---------- Abertura: a arara ---------- */
+.abertura{padding:4.5rem 0 3rem}
+.abertura .miolo{display:grid;grid-template-columns:1fr;gap:2.5rem}
+.abertura h1{font:500 clamp(2.6rem,7vw,var(--t-5))/1.02 var(--serif);letter-spacing:-.01em;max-width:14ch}
+.abertura__sub{margin-top:1.25rem;font-size:var(--t-1);color:var(--suave);max-width:34ch}
+.abertura__acoes{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.arara{position:relative;margin-top:1rem}
+.arara__dica{font-size:.95rem;color:var(--suave);margin-bottom:.75rem}
+.arara__barra{height:6px;background:linear-gradient(var(--ripa),#a9825a);border-radius:3px;position:relative;z-index:2}
+.arara__barra::before,.arara__barra::after{content:"";position:absolute;top:-4px;width:14px;height:14px;border-radius:50%;background:#a9825a}
+.arara__barra::before{left:-6px}.arara__barra::after{right:-6px}
+.arara__pecas{display:grid;align-items:start;grid-template-columns:repeat(4,1fr);gap:clamp(.5rem,2vw,1.5rem);margin-top:-10px}
+.peca{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;
+animation:entra 900ms var(--sai) both;animation-delay:calc(var(--i) * 90ms + 250ms)}
+.peca:focus-visible{outline:2px solid var(--ouro);outline-offset:4px;border-radius:8px}
+.peca__cabide{width:62%;height:auto;color:var(--tinta)}
+.peca__roupa{width:100%;aspect-ratio:3/var(--alt,4.2);margin-top:-2px;border-radius:4px 4px 10px 10px;display:grid;place-items:center;position:relative;overflow:hidden}
+.peca__roupa svg{width:62%;height:auto}
+.peca__etiqueta{position:absolute;left:.5rem;bottom:.6rem;white-space:nowrap;background:#fff;color:var(--preto);font:500 .95rem/1 var(--sans);padding:.5rem .7rem .5rem .9rem;border-radius:2px 6px 6px 2px;
+box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.peca__etiqueta::before{content:"";position:absolute;left:.3rem;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:var(--linha)}
+.peca:hover .peca__corpo, .peca:focus-visible .peca__corpo{animation:balanca 900ms var(--sai)}
+.peca__corpo{width:100%;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0}
+@keyframes balanca{0%{transform:rotate(0)}25%{transform:rotate(3.2deg)}55%{transform:rotate(-1.8deg)}80%{transform:rotate(.7deg)}100%{transform:rotate(0)}}
+@keyframes entra{from{transform:translateY(-18px) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+.tom-marinho{background:var(--marinho);color:var(--ouro-claro)}
+.tom-vinho{background:var(--vinho);color:var(--ouro-claro)}
+.tom-celeste{background:var(--celeste);color:var(--marinho)}
+.tom-rosa{background:var(--rosa);color:var(--vinho)}
+/* ---------- Seções ---------- */
+section{scroll-margin-top:5rem}
+.secao{padding:5.5rem 0;border-top:1px solid var(--linha)}
+.secao h2{font:500 clamp(2rem,4.5vw,var(--t-4))/1.08 var(--serif);max-width:20ch}
+.secao__intro{margin-top:1rem;color:var(--suave);max-width:52ch;font-size:1.075rem}
+/* Departamentos */
+.departamentos{display:grid;gap:3.5rem;margin-top:3.5rem}
+.depto{display:grid;grid-template-columns:1fr;gap:1.25rem;align-content:end}
+.depto__foto{aspect-ratio:4/5;border-radius:6px;display:grid;place-items:center;position:relative;overflow:hidden}
+.depto__foto svg{width:44%}
+.depto__foto small{position:absolute;right:.75rem;bottom:.6rem;font-size:.8rem;opacity:.7}
+.depto h3{font:500 var(--t-3)/1.1 var(--serif)}
+.depto p{color:var(--suave);margin-top:.6rem;max-width:40ch}
+.depto a{display:inline-block;margin-top:1rem;font-weight:500;text-underline-offset:4px;text-decoration-thickness:1px}
+.depto a:hover{color:var(--vinho)}
+/* Como comprar — é uma sequência real, por isso é numerada */
+.passos{list-style:none;display:grid;gap:0;margin-top:3rem;counter-reset:passo}
+.passo{display:grid;grid-template-columns:3.5rem 1fr;gap:1rem;padding:1.5rem 0;border-bottom:1px solid var(--linha);counter-increment:passo}
+.passo::before{color:var(--ouro);content:counter(passo);font:400 2.4rem/1 var(--serif);}
+.passo h3{font:700 1.15rem/1.3 var(--sans)}
+.passo p{color:var(--suave);margin-top:.3rem;max-width:56ch}
+/* Faixa preta: o cartão da loja */
+.cartao{background:var(--preto);color:#fff;padding:5rem 0}
+.cartao .miolo{display:grid;gap:3rem}
+.cartao__logo{text-align:left}
+.cartao__logo .marca__altair{color:#fff;font-size:clamp(4rem,12vw,7.5rem);display:block;line-height:.9}
+.cartao__logo .marca__modas{color:var(--ouro-claro);font-size:clamp(1.4rem,3vw,2rem);display:block;margin:.3rem 0 0 .4em}
+.cartao__logo p{font:400 1.15rem/1.4 var(--serif);color:var(--ouro-claro);margin-top:1.25rem}
+.contatos{display:grid;gap:1.75rem}
+.contato h3{font:500 1rem/1.3 var(--sans);color:#bdb5a8}
+.contato a,.contato p{font:500 var(--t-1)/1.35 var(--serif);text-decoration:none;color:#fff}
+.contato a:hover{color:var(--ouro-claro)}
+.cartao .btn--cheio{background:var(--ouro-claro);color:var(--preto);border-color:var(--ouro-claro)}
+.cartao .btn--cheio:hover{background:#fff;border-color:#fff}
+.rodape{padding:1.75rem 0;font-size:.9rem;color:var(--suave)}
+.rodape .miolo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
+/* ---------- Responsivo ---------- */
+@media (min-width: 52rem){
+.abertura{padding:6rem 0 4rem}
+.abertura .miolo{grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr);align-items:center;gap:3.5rem}
+.arara{margin-top:0}
+.departamentos{grid-template-columns:repeat(12,1fr);gap:4.5rem 2rem}
+.depto:nth-child(1){grid-column:1 / span 7}
+.depto:nth-child(2){grid-column:9 / span 4}
+.depto:nth-child(3){grid-column:1 / span 4}
+.depto:nth-child(4){grid-column:6 / span 7}
+.passos{grid-template-columns:1fr 1fr;column-gap:3rem}
+.cartao .miolo{grid-template-columns:1.2fr 1fr;align-items:center}
+}
+@media (max-width: 52rem){
+.nav{display:none}
+}
+@media (min-width: 52rem) and (max-width: 72rem){
+.peca__etiqueta{font-size:.8rem;padding:.4rem .5rem .4rem .75rem}
+}
+@media (max-width: 30rem){
+.arara__pecas{grid-template-columns:repeat(2,1fr);row-gap:1.75rem}
+.peca__etiqueta{font-size:.85rem}
+}
+@media (prefers-reduced-motion: reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="topo">
+<div class="miolo">
+<a class="marca" href="#inicio" aria-label="Altair Modas, início">
+<span class="marca__altair">Altair</span><span class="marca__modas">Modas</span>
+</a>
+<nav class="nav" aria-label="Seções">
+<a href="#departamentos">Departamentos</a>
+<a href="#como-comprar">Como comprar</a>
+<a href="#loja">Loja e contato</a>
+</nav>
+<a class="btn btn--cheio" href="https://wa.me/5599981693265" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+</div>
+</header>
+<main id="inicio">
+<!-- Abertura -->
+<section class="abertura">
+<div class="miolo">
+<div>
+<h1>A moda com personalidade, para a família inteira.</h1>
+<p class="abertura__sub">Feminino, masculino, infanto-juvenil e infantil. Venha à loja ou peça sem sair de casa: a gente entrega.</p>
+<div class="abertura__acoes">
+<a class="btn btn--cheio" href="https://wa.me/5599981693265" target="_blank" rel="noopener">
+<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg>
+Fazer um pedido
+</a>
+<a class="btn btn--vazio" href="https://www.instagram.com/altair_modas/" target="_blank" rel="noopener">Ver as novidades no Instagram</a>
+</div>
+</div>
+<!-- A arara: cada cabide leva a um departamento -->
+<div class="arara">
+<p class="arara__dica">Escolha uma arara:</p>
+<div class="arara__barra" aria-hidden="true"></div>
+<div class="arara__pecas">
+<a class="peca" href="#feminino" style="--i:0;--alt:5.4">
+<span class="peca__corpo">
+<svg class="peca__cabide" viewBox="0 0 100 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M50 10c0-5 4-8 7-6s1 7-4 9l-2 2v6L6 40c-3 1-2 4 1 4h86c3 0 4-3 1-4L51 21"/></svg>
+<span class="peca__roupa tom-vinho">
+<svg viewBox="0 0 80 110" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M28 6c0 8 4 12 12 12s12-4 12-12M28 6l-8 4 4 22-12 72h56L56 32l4-22-8-4M24 32h32"/></svg>
+<span class="peca__etiqueta">Feminino</span>
+</span>
+</span>
+</a>
+<a class="peca" href="#masculino" style="--i:1;--alt:4.8">
+<span class="peca__corpo">
+<svg class="peca__cabide" viewBox="0 0 100 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M50 10c0-5 4-8 7-6s1 7-4 9l-2 2v6L6 40c-3 1-2 4 1 4h86c3 0 4-3 1-4L51 21"/></svg>
+<span class="peca__roupa tom-marinho">
+<svg viewBox="0 0 80 110" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M30 6l10 12 10-12M30 6 8 16v30h12v58h40V46h12V16L50 6M40 18v86M36 30h8M36 46h8M36 62h8"/></svg>
+<span class="peca__etiqueta">Masculino</span>
+</span>
+</span>
+</a>
+<a class="peca" href="#infanto-juvenil" style="--i:2;--alt:4.2">
+<span class="peca__corpo">
+<svg class="peca__cabide" viewBox="0 0 100 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M50 10c0-5 4-8 7-6s1 7-4 9l-2 2v6L6 40c-3 1-2 4 1 4h86c3 0 4-3 1-4L51 21"/></svg>
+<span class="peca__roupa tom-celeste">
+<svg viewBox="0 0 80 110" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M30 10c2 5 6 7 10 7s8-2 10-7M30 10 12 18l6 16 6-3v51h32V31l6 3 6-16-18-8M24 60h32"/></svg>
+<span class="peca__etiqueta">Infanto-juvenil</span>
+</span>
+</span>
+</a>
+<a class="peca" href="#infantil" style="--i:3;--alt:3.6">
+<span class="peca__corpo">
+<svg class="peca__cabide" viewBox="0 0 100 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M50 10c0-5 4-8 7-6s1 7-4 9l-2 2v6L6 40c-3 1-2 4 1 4h86c3 0 4-3 1-4L51 21"/></svg>
+<span class="peca__roupa tom-rosa">
+<svg viewBox="0 0 80 110" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M30 14h20M30 14l-4 0 0 18c-6 6-14 22-14 40 8 4 20 6 28 6s20-2 28-6c0-18-8-34-14-40V14h-4M30 14V6M50 14V6M34 40h12"/></svg>
+<span class="peca__etiqueta">Infantil</span>
+</span>
+</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Departamentos -->
+<section class="secao" id="departamentos">
+<div class="miolo">
+<h2>Tem roupa para cada um da casa</h2>
+<p class="secao__intro">As peças chegam toda semana e aparecem primeiro no nosso Instagram. Viu algo que gostou? Mande a foto no WhatsApp e a gente separa o seu tamanho.</p>
+<div class="departamentos">
+<!-- Troque cada .depto__foto por <img src="..." alt="..."> com fotos da loja -->
+<article class="depto" id="feminino">
+<div class="depto__foto tom-vinho">
+<svg viewBox="0 0 80 110" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M28 6c0 8 4 12 12 12s12-4 12-12M28 6l-8 4 4 22-12 72h56L56 32l4-22-8-4M24 32h32"/></svg>
+<small>foto da loja aqui</small>
+</div>
+<div>
+<h3>Feminino</h3>
+<p>Vestidos, macacões, conjuntos e blusas para o dia a dia, o trabalho e as festas. Bolsas para completar o look.</p>
+<a href="https://wa.me/5599981693265?text=Ol%C3%A1!%20Quero%20ver%20as%20pe%C3%A7as%20femininas." target="_blank" rel="noopener">Pedir fotos das peças femininas</a>
+</div>
+</article>
+<article class="depto" id="masculino">
+<div class="depto__foto tom-marinho">
+<svg viewBox="0 0 80 110" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M30 6l10 12 10-12M30 6 8 16v30h12v58h40V46h12V16L50 6M40 18v86M36 30h8M36 46h8M36 62h8"/></svg>
+<small>foto da loja aqui</small>
+</div>
+<div>
+<h3>Masculino</h3>
+<p>Camisas, polos e bermudas com caimento certo, do básico ao social.</p>
+<a href="https://wa.me/5599981693265?text=Ol%C3%A1!%20Quero%20ver%20as%20pe%C3%A7as%20masculinas." target="_blank" rel="noopener">Pedir fotos das peças masculinas</a>
+</div>
+</article>
+<article class="depto" id="infanto-juvenil">
+<div class="depto__foto tom-celeste">
+<svg viewBox="0 0 80 110" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M30 10c2 5 6 7 10 7s8-2 10-7M30 10 12 18l6 16 6-3v51h32V31l6 3 6-16-18-8M24 60h32"/></svg>
+<small>foto da loja aqui</small>
+</div>
+<div>
+<h3>Infanto-juvenil</h3>
+<p>Para quem já escolhe o próprio estilo.</p>
+<a href="https://wa.me/5599981693265?text=Ol%C3%A1!%20Quero%20ver%20as%20pe%C3%A7as%20infanto-juvenis." target="_blank" rel="noopener">Pedir fotos das peças infanto-juvenis</a>
+</div>
+</article>
+<article class="depto" id="infantil">
+<div class="depto__foto tom-rosa">
+<svg viewBox="0 0 80 110" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M30 14h20M30 14l-4 0 0 18c-6 6-14 22-14 40 8 4 20 6 28 6s20-2 28-6c0-18-8-34-14-40V14h-4M30 14V6M50 14V6M34 40h12"/></svg>
+<small>foto da loja aqui</small>
+</div>
+<div>
+<h3>Infantil</h3>
+<p>Roupinhas confortáveis para brincar e bonitas para a foto da família.</p>
+<a href="https://wa.me/5599981693265?text=Ol%C3%A1!%20Quero%20ver%20as%20pe%C3%A7as%20infantis." target="_blank" rel="noopener">Pedir fotos das peças infantis</a>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- Como comprar -->
+<section class="secao" id="como-comprar">
+<div class="miolo">
+<h2>Como comprar sem sair de casa</h2>
+<ol class="passos">
+<li class="passo"><div><h3>Escolha a peça</h3><p>Veja as novidades no Instagram @altair_modas ou peça fotos pelo WhatsApp.</p></div></li>
+<li class="passo"><div><h3>Chame a gente</h3><p>Mande a foto da peça e o tamanho pelo direct ou pelo WhatsApp. Se não tiver no estoque, fazemos encomenda.</p></div></li>
+<li class="passo"><div><h3>Pague do seu jeito</h3><p>Aceitamos cartões. Combine a forma de pagamento na conversa.</p></div></li>
+<li class="passo"><div><h3>Receba ou retire</h3><p>Entregamos de carro ou moto, ou você retira na loja física.</p></div></li>
+</ol>
+</div>
+</section>
+<!-- Loja e contato -->
+<section class="cartao" id="loja">
+<div class="miolo">
+<div class="cartao__logo">
+<span class="marca__altair">Altair</span>
+<span class="marca__modas">Modas</span>
+<p>A moda com personalidade</p>
+</div>
+<div class="contatos">
+<div class="contato"><h3>WhatsApp</h3><a href="https://wa.me/5599981693265" target="_blank" rel="noopener">(99) 98169-3265</a></div>
+<div class="contato"><h3>Instagram</h3><a href="https://www.instagram.com/altair_modas/" target="_blank" rel="noopener">@altair_modas</a></div>
+<div class="contato"><h3>Loja física</h3><p>Peça a localização pelo WhatsApp</p></div>
+<div><a class="btn btn--cheio" href="https://wa.me/5599981693265" target="_blank" rel="noopener">Conversar com a loja</a></div>
+</div>
+</div>
+</section>
+</main>
+<footer class="rodape">
+<div class="miolo">
+<span>Altair Modas, por @faltairgomes</span>
+<span>Aceitamos cartões. Fazemos entregas.</span>
+</div>
+</footer>
+</body>
+</html>
