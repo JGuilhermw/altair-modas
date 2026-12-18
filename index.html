@@ -160,6 +160,44 @@ section{scroll-margin-top:5rem}
 .js .depto__foto.revela.visto{clip-path:inset(0 0 0 0)}
 .js .depto__foto.revela svg{transform:translateY(24px) scale(1.06);transition:transform 1400ms var(--sai)}
 .js .depto__foto.revela.visto svg{transform:none}
+/* ---------- Arara: destaque no hover ---------- */
+@media (hover:hover){
+.peca__roupa{transform-origin:50% 0;transition:transform 420ms var(--sai),opacity 320ms var(--sai)}
+.arara__pecas:hover .peca__roupa{opacity:.72;transform:scale(.97)}
+.arara__pecas .peca:hover .peca__roupa,.arara__pecas .peca:focus-visible .peca__roupa{opacity:1;transform:scale(1.07)}
+}
+/* ---------- Vitrine: a peça aberta ---------- */
+.vitrine{border:0;padding:0;margin:auto;width:min(100% - 2rem,58rem);max-height:calc(100dvh - 2rem);background:var(--papel);color:var(--texto);border-radius:12px;overflow:auto}
+.vitrine::backdrop{background:rgb(0 0 0 / .6)}
+.vitrine[open]{animation:abre 420ms var(--sai)}
+.vitrine[open]::backdrop{animation:esmaece 300ms ease-out}
+@keyframes abre{from{opacity:0;transform:translateY(18px) scale(.98)}}
+@keyframes esmaece{from{opacity:0}}
+.vitrine__grade{display:grid;grid-template-columns:1fr}
+.vitrine__palco{position:relative;min-height:20rem;display:flex;flex-direction:column;align-items:center;padding-bottom:2rem}
+.vitrine__palco::before{content:"";width:1.5px;height:3.5rem;background:currentColor;opacity:.55}
+.vitrine__pendente{width:min(60%,15rem);display:flex;flex-direction:column;align-items:center;transform-origin:50% 0}
+.vitrine__pendente.desce{animation:desce 900ms var(--sai) both}
+@keyframes desce{0%{transform:translateY(-40px) rotate(-5deg);opacity:0}45%{opacity:1}70%{transform:rotate(2deg)}100%{transform:none}}
+.vitrine__pendente .peca__cabide{width:48%;color:currentColor;margin-top:-4px}
+.vitrine__pendente svg:last-child{width:100%;margin-top:-6px}
+.vitrine__info{padding:2rem 1.5rem 1.75rem;display:flex;flex-direction:column;gap:1rem}
+.vitrine__conta{color:var(--suave);font-size:.95rem}
+.vitrine__info h2{font:500 clamp(2rem,4vw,2.6rem)/1.05 var(--serif)}
+.vitrine__info p{color:var(--suave);max-width:40ch}
+.vitrine__tags{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem}
+.vitrine__tags li{border:1px solid var(--linha);border-radius:999px;padding:.35rem .8rem;font-size:.9rem}
+.vitrine__acoes{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.5rem}
+.vitrine__nav{display:flex;gap:.5rem;margin-top:auto;padding-top:1rem}
+.vitrine__nav button,.vitrine__fechar{font:500 .95rem/1 var(--sans);background:none;color:var(--texto);border:1px solid var(--linha);border-radius:999px;padding:.7rem 1rem;min-height:44px;cursor:pointer;transition:border-color var(--rapido) var(--sai),transform var(--rapido) var(--sai)}
+.vitrine__nav button:hover,.vitrine__fechar:hover{border-color:var(--tinta)}
+.vitrine__nav button:active,.vitrine__fechar:active{transform:scale(.97)}
+.vitrine__fechar{position:absolute;top:.75rem;right:.75rem;z-index:2;background:var(--papel)}
+@media (min-width:52rem){
+.vitrine__grade{grid-template-columns:1fr 1fr}
+.vitrine__palco{min-height:32rem}
+.vitrine__info{padding:4rem 2.5rem 2rem}
+}
 @media (prefers-reduced-motion: reduce){
 html{scroll-behavior:auto}
 *,*::before,*::after{animation:none!important;transition:none!important}
@@ -329,6 +367,67 @@ Fazer um pedido
 <span>Aceitamos cartões. Fazemos entregas.</span>
 </div>
 </footer>
+<dialog class="vitrine" aria-labelledby="vitrine-titulo">
+<button class="vitrine__fechar" type="button" data-fechar>Fechar</button>
+<div class="vitrine__grade">
+<div class="vitrine__palco"><div class="vitrine__pendente"></div></div>
+<div class="vitrine__info">
+<span class="vitrine__conta"></span>
+<h2 id="vitrine-titulo"></h2>
+<p></p>
+<ul class="vitrine__tags"></ul>
+<div class="vitrine__acoes">
+<a class="btn btn--cheio" data-whats target="_blank" rel="noopener">Pedir fotos no WhatsApp</a>
+<a class="btn btn--vazio" data-depto>Ver o departamento</a>
+</div>
+<div class="vitrine__nav">
+<button type="button" data-passo="-1">Anterior</button>
+<button type="button" data-passo="1">Próxima</button>
+</div>
+</div>
+</div>
+</dialog>
+<script>
+{
+const pecas=[
+{id:'feminino',tom:'tom-vinho',tags:['Vestidos','Macacões','Conjuntos','Blusas','Bolsas']},
+{id:'masculino',tom:'tom-marinho',tags:['Camisas','Polos','Bermudas']},
+{id:'infanto-juvenil',tom:'tom-celeste',tags:['Do dia a dia','Para passeio']},
+{id:'infantil',tom:'tom-rosa',tags:['Para brincar','Para a foto da família']}
+];
+const dlg=document.querySelector('.vitrine');
+const palco=dlg.querySelector('.vitrine__palco');
+const pend=dlg.querySelector('.vitrine__pendente');
+const cabide=document.querySelector('.peca__cabide').outerHTML;
+let atual=0;
+const mostra=i=>{
+atual=(i+pecas.length)%pecas.length;
+const p=pecas[atual], sec=document.getElementById(p.id);
+palco.className='vitrine__palco '+p.tom;
+pend.innerHTML=cabide+sec.querySelector('.depto__foto svg').outerHTML;
+pend.classList.remove('desce'); void pend.offsetWidth; pend.classList.add('desce');
+dlg.querySelector('.vitrine__conta').textContent=(atual+1)+' de '+pecas.length;
+dlg.querySelector('h2').textContent=sec.querySelector('h3').textContent;
+dlg.querySelector('.vitrine__info p').textContent=sec.querySelector('p').textContent;
+const ul=dlg.querySelector('.vitrine__tags'); ul.replaceChildren(...p.tags.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
+dlg.querySelector('[data-whats]').href=sec.querySelector('a').href;
+dlg.querySelector('[data-depto]').href='#'+p.id;
+};
+document.querySelectorAll('.peca').forEach((a,i)=>a.addEventListener('click',e=>{
+if(!dlg.showModal) return;
+e.preventDefault(); mostra(i); dlg.showModal();
+}));
+dlg.addEventListener('click',e=>{
+if(e.target===dlg||e.target.closest('[data-fechar]')) dlg.close();
+const b=e.target.closest('[data-passo]'); if(b) mostra(atual+Number(b.dataset.passo));
+if(e.target.closest('[data-depto]')) dlg.close();
+});
+dlg.addEventListener('keydown',e=>{
+if(e.key==='ArrowRight') mostra(atual+1);
+if(e.key==='ArrowLeft') mostra(atual-1);
+});
+}
+</script>
 <script>
 {
 document.documentElement.classList.add('js');
